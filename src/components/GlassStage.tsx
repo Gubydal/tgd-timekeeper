@@ -28,12 +28,19 @@ export function triggerThemeTransition(
   }
 
   const rect = event.currentTarget.getBoundingClientRect();
-  const x = rect.left + rect.width / 2;
-  const y = rect.top + rect.height / 2;
+  const x = Math.round(rect.left + rect.width / 2);
+  const y = Math.round(rect.top + rect.height / 2);
   const maxRadius = Math.hypot(
     Math.max(x, window.innerWidth - x),
     Math.max(y, window.innerHeight - y),
   );
+  // Solid core of feathered SVG radial gradient ends at 54% (radius = 0.27 * size)
+  const finalSize = Math.ceil(maxRadius / 0.27) + 60;
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty('--vt-x', `${x}px`);
+  rootStyle.setProperty('--vt-y', `${y}px`);
+  rootStyle.setProperty('--vt-size', `${finalSize}px`);
+  rootStyle.setProperty('--vt-half', `${Math.round(finalSize / 2)}px`);
 
   document.documentElement.classList.add('theme-transitioning');
 
@@ -41,19 +48,6 @@ export function triggerThemeTransition(
     flushSync(() => {
       applyTheme();
     });
-  });
-
-  transition.ready.then(() => {
-    document.documentElement.animate(
-      {
-        clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`],
-      },
-      {
-        duration: 420,
-        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        pseudoElement: '::view-transition-new(root)',
-      },
-    );
   });
 
   transition.finished.finally(() => {
