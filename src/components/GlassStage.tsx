@@ -19,7 +19,7 @@ export function triggerThemeTransition(
 ): void {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const doc = document as Document & {
-    startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> };
   };
 
   if (!doc.startViewTransition || prefersReduced) {
@@ -35,6 +35,8 @@ export function triggerThemeTransition(
     Math.max(y, window.innerHeight - y),
   );
 
+  document.documentElement.classList.add('theme-transitioning');
+
   const transition = doc.startViewTransition(() => {
     flushSync(() => {
       applyTheme();
@@ -47,11 +49,15 @@ export function triggerThemeTransition(
         clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`],
       },
       {
-        duration: 620,
+        duration: 420,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         pseudoElement: '::view-transition-new(root)',
       },
     );
+  });
+
+  transition.finished.finally(() => {
+    document.documentElement.classList.remove('theme-transitioning');
   });
 }
 
@@ -186,8 +192,8 @@ export function DebateStageBackdrop({ phase, dark = true }: { phase: GlassPhase;
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-colors duration-700"
-      style={{ backgroundColor: 'var(--gd-bg)' }}
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ backgroundColor: 'var(--gd-bg)', contain: 'strict', transform: 'translateZ(0)' }}
     >
       {/* 1. Full-bleed vertically centered rotating Conic Sweep (Rive hover-and-glow style, 20s seamless 360°) */}
       <div
@@ -200,12 +206,11 @@ export function DebateStageBackdrop({ phase, dark = true }: { phase: GlassPhase;
         }}
       >
         <div
-          className="gd-aura-spin rounded-full transition-opacity duration-700"
+          className="gd-aura-spin rounded-full"
           style={{
-            width: '150vmax',
-            height: '150vmax',
+            width: '125vmax',
+            height: '125vmax',
             background: dark ? tones.darkConic : tones.lightConic,
-            filter: 'blur(90px)',
             opacity: dark ? 0.72 : 0.85,
           }}
         />
@@ -222,12 +227,11 @@ export function DebateStageBackdrop({ phase, dark = true }: { phase: GlassPhase;
         }}
       >
         <div
-          className="gd-aura-counter rounded-full transition-opacity duration-700"
+          className="gd-aura-counter rounded-full"
           style={{
-            width: '135vmax',
-            height: '135vmax',
+            width: '115vmax',
+            height: '115vmax',
             background: dark ? tones.darkCounter : tones.lightCounter,
-            filter: 'blur(100px)',
             opacity: dark ? 0.56 : 0.72,
           }}
         />
@@ -238,7 +242,6 @@ export function DebateStageBackdrop({ phase, dark = true }: { phase: GlassPhase;
         className="gd-horizon-breathe absolute inset-0"
         style={{
           background: dark ? tones.darkHorizon : tones.lightHorizon,
-          filter: 'blur(44px)',
         }}
       />
 

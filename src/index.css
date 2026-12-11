@@ -257,17 +257,56 @@ body {
 
 .gd-aura-spin {
   animation: gd-conic-spin 20s linear infinite;
+  filter: blur(56px);
   will-change: transform;
 }
 
 .gd-aura-counter {
   animation: gd-conic-counter 28s linear infinite;
+  filter: blur(64px);
   will-change: transform;
 }
 
 .gd-horizon-breathe {
   animation: gd-horizon-breathe 12s ease-in-out infinite;
+  filter: blur(32px);
   will-change: transform, opacity;
+}
+
+/* Mobile GPU fast-path: identical visual softness at ~6x lower fill-rate */
+@media (max-width: 640px) {
+  .gd-aura-spin {
+    filter: blur(28px);
+  }
+  .gd-aura-counter {
+    filter: blur(32px);
+  }
+  .gd-horizon-breathe {
+    filter: blur(18px);
+  }
+  .gd-glass-panel,
+  .dark .gd-glass-panel {
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+  }
+  .gd-glass-subtle,
+  .dark .gd-glass-subtle {
+    backdrop-filter: blur(14px) saturate(135%);
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+  }
+}
+
+/* Pause live background spins during the 420ms View Transition snapshot for zero-lag mode switching */
+html.theme-transitioning .gd-aura-spin,
+html.theme-transitioning .gd-aura-counter,
+html.theme-transitioning .gd-horizon-breathe {
+  animation-play-state: paused !important;
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition-duration: 0ms !important;
 }
 
 /* =========================================================================
