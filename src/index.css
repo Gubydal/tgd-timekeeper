@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Bundled AFSobremesa Font Family (copied from local machine) */
+@font-face {
+  font-family: 'AFSobremesa';
+  src: url('/fonts/AFSobremesa-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AFSobremesa';
+  src: url('/fonts/AFSobremesa-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AFSobremesa';
+  src: url('/fonts/AFSobremesa-SemiBold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AFSobremesa';
+  src: url('/fonts/AFSobremesa-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AFSobremesa';
+  src: url('/fonts/AFSobremesa-ExtraBold.otf') format('opentype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'AFSobremesa';
+  src: url('/fonts/AFSobremesa-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================================
+   LIGHT MODE ("DAYTIME HALL") — Warm Alabaster Parchment + Crimson & Bronze
+   ========================================================================= */
+:root {
+  --gd-bg: #eae0d0;
+  --gd-crimson: #800020;
+  --gd-crimson-bright: #9e0a2e;
+  --gd-sand: #9c7e5b;
+  --gd-gold: #8c6230;
+  --gd-ink: #1e110e;
+  --gd-muted: #59433b;
+  --gd-slate: #355473;
+  --gd-slate-soft: rgba(53, 84, 115, 0.14);
+  --gd-slate-border: rgba(53, 84, 115, 0.42);
+  --gd-surface-chip: rgba(30, 17, 14, 0.07);
+  --gd-surface-card: rgba(250, 244, 234, 0.68);
+  --gd-border: rgba(94, 58, 40, 0.18);
+  --gd-border-strong: rgba(128, 0, 32, 0.34);
+  --gd-track: rgba(30, 17, 14, 0.12);
+  --gd-logo-filter: brightness(0) saturate(100%) invert(8%) sepia(84%) saturate(5600%) hue-rotate(338deg) brightness(72%) contrast(112%);
+}
+
+/* =========================================================================
+   DARK MODE — Roasted Espresso Obsidian + Creamy Champagne & #800020 Burgundy
+   ========================================================================= */
+.dark {
+  --gd-bg: #0d0807;
+  --gd-crimson: #800020;
+  --gd-crimson-bright: #a30b30;
+  --gd-sand: #c9b08e;
+  --gd-gold: #dfc088;
+  --gd-ink: #faf4eb;
+  --gd-muted: #c9b7a6;
+  --gd-slate: #7ea1c4;
+  --gd-slate-soft: rgba(126, 161, 196, 0.16);
+  --gd-slate-border: rgba(126, 161, 196, 0.45);
+  --gd-surface-chip: rgba(18, 10, 8, 0.48);
+  --gd-surface-card: rgba(24, 14, 11, 0.56);
+  --gd-border: rgba(245, 230, 208, 0.16);
+  --gd-border-strong: rgba(223, 192, 136, 0.46);
+  --gd-track: rgba(245, 230, 208, 0.14);
+  --gd-logo-filter: brightness(0) invert(1);
+}
+
+body {
+  font-family: 'Rubik', 'AFSobremesa', 'Cairo', system-ui, sans-serif;
+  background-color: var(--gd-bg);
+  color: var(--gd-ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] .font-display {
+  font-family: 'Cairo', 'Rubik', system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: 'Rubik', 'AFSobremesa', 'Cairo', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.clock-digits {
+  font-family: 'JetBrains Mono', 'Montserrat', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  user-select: none;
+}
+
+/* =========================================================================
+   TRANSLUCENT GLASSMORPHISM — Aligned to Cream, Espresso Brown & Burgundy
+   ========================================================================= */
+.gd-glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 242, 0.64) 0%,
+    rgba(242, 232, 216, 0.42) 100%
+  );
+  backdrop-filter: blur(38px) saturate(145%);
+  -webkit-backdrop-filter: blur(38px) saturate(145%);
+  border: 1px solid rgba(255, 252, 246, 0.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    inset 0 0 28px rgba(255, 248, 236, 0.3),
+    0 26px 64px rgba(48, 24, 16, 0.14);
+}
+
+.dark .gd-glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(245, 230, 208, 0.10) 0%,
+    rgba(26, 15, 12, 0.44) 55%,
+    rgba(16, 9, 8, 0.56) 100%
+  );
+  backdrop-filter: blur(40px) saturate(140%) brightness(0.92);
+  -webkit-backdrop-filter: blur(40px) saturate(140%) brightness(0.92);
+  border: 1px solid rgba(245, 230, 208, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 230, 208, 0.30),
+    inset 1px 0 0 rgba(245, 230, 208, 0.14),
+    inset 0 -12px 28px -12px rgba(0, 0, 0, 0.58),
+    0 32px 80px rgba(0, 0, 0, 0.64);
+}
+
+.gd-glass-subtle {
+  background: rgba(252, 246, 236, 0.62);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+  border: 1px solid rgba(255, 252, 246, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 10px 28px rgba(48, 24, 16, 0.10);
+}
+
+.dark .gd-glass-subtle {
+  background: rgba(24, 14, 12, 0.52);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(245, 230, 208, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 230, 208, 0.22),
+    0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+/* Masked 1.5px specular chromatic rim */
+.gd-glass-rim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(212, 175, 55, 0.35) 45%,
+    rgba(109, 18, 13, 0.28) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.dark .gd-glass-rim::before {
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(218, 195, 162, 0.26) 38%,
+    rgba(128, 0, 32, 0.34) 68%,
+    rgba(212, 175, 55, 0.55) 100%
+  );
+}
+
+.gd-logo-adaptive {
+  filter: var(--gd-logo-filter);
+}
+
+[dir="rtl"] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+/* =========================================================================
+   AMBIENT GRADIENT MOTION — Full-Viewport Conic Sweep (Rive Glow + Bolt Scale)
+   ========================================================================= */
+@keyframes gd-conic-spin {
+  from {
+    transform: rotate(0deg) scale(1.08);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.16);
+  }
+  to {
+    transform: rotate(360deg) scale(1.08);
+  }
+}
+
+@keyframes gd-conic-counter {
+  from {
+    transform: rotate(360deg) scale(1.12);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.02);
+  }
+  to {
+    transform: rotate(0deg) scale(1.12);
+  }
+}
+
+@keyframes gd-horizon-breathe {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scaleX(1.08) scaleY(1.14);
+    opacity: 1;
+  }
+}
+
+.gd-aura-spin {
+  animation: gd-conic-spin 20s linear infinite;
+  will-change: transform;
+}
+
+.gd-aura-counter {
+  animation: gd-conic-counter 28s linear infinite;
+  will-change: transform;
+}
+
+.gd-horizon-breathe {
+  animation: gd-horizon-breathe 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* =========================================================================
+   VIEW TRANSITIONS API — Full-Viewport Radial Theme Reveal
+   ========================================================================= */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gd-aura-spin,
+  .gd-aura-counter,
+  .gd-horizon-breathe {
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gd-glass-panel,
+  .gd-glass-subtle {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--gd-bg);
+  }
+}
