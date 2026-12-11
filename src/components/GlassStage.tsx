@@ -69,12 +69,12 @@ export const PHASE_BEAM: Record<
     duration: 9,
   },
   protected: {
-    from: '#7EA1C4',
-    to: '#355473',
-    glow: 'rgba(90, 126, 163, 0.36)',
-    accent: '#7EA1C4',
-    lightAccent: '#2E4C6B',
-    hueRotate: 18,
+    from: '#E5C996',
+    to: '#800020',
+    glow: 'rgba(180, 134, 82, 0.36)',
+    accent: '#E5C996',
+    lightAccent: '#7A4B24',
+    hueRotate: 148,
     duration: 7.5,
   },
   open: {
@@ -141,17 +141,17 @@ export function DebateStageBackdrop({ phase, dark = true }: { phase: GlassPhase;
     },
     protected: {
       darkConic:
-        'conic-gradient(from 0deg at 50% 50%, #355473 0deg, #5A7EA3 60deg, #243447 125deg, #D9E4EE 185deg, #800020 250deg, #3F6285 310deg, #355473 360deg)',
+        'conic-gradient(from 0deg at 50% 50%, #78001E 0deg, #990C30 58deg, #5A311D 118deg, #F4DFBC 180deg, #8B5733 242deg, #8A0628 302deg, #78001E 360deg)',
       darkCounter:
-        'conic-gradient(from 140deg at 50% 50%, rgba(217, 228, 238, 0.48) 0deg, rgba(53, 84, 115, 0.72) 110deg, rgba(128, 0, 32, 0.40) 220deg, rgba(217, 228, 238, 0.48) 360deg)',
+        'conic-gradient(from 140deg at 50% 50%, rgba(248, 228, 192, 0.56) 0deg, rgba(128, 0, 32, 0.72) 98deg, rgba(84, 42, 24, 0.64) 190deg, rgba(154, 14, 48, 0.68) 278deg, rgba(248, 228, 192, 0.56) 360deg)',
       darkHorizon:
-        'radial-gradient(ellipse 88% 54% at 50% 52%, rgba(217, 228, 238, 0.26) 0%, rgba(53, 84, 115, 0.44) 44%, transparent 90%)',
+        'radial-gradient(ellipse 88% 54% at 50% 52%, rgba(246, 226, 190, 0.38) 0%, rgba(128, 0, 32, 0.40) 44%, rgba(92, 48, 26, 0.30) 74%, transparent 94%)',
       lightConic:
-        'conic-gradient(from 0deg at 50% 50%, rgba(53, 84, 115, 0.32) 0deg, rgba(142, 168, 195, 0.36) 90deg, rgba(250, 246, 240, 0.62) 180deg, rgba(128, 0, 32, 0.18) 270deg, rgba(53, 84, 115, 0.32) 360deg)',
+        'conic-gradient(from 0deg at 50% 50%, rgba(128, 0, 32, 0.30) 0deg, rgba(186, 140, 94, 0.46) 76deg, rgba(252, 242, 226, 0.68) 154deg, rgba(128, 0, 32, 0.26) 230deg, rgba(168, 124, 84, 0.40) 304deg, rgba(128, 0, 32, 0.30) 360deg)',
       lightCounter:
-        'conic-gradient(from 160deg at 50% 50%, rgba(250, 246, 240, 0.50) 0deg, rgba(53, 84, 115, 0.24) 140deg, rgba(142, 168, 195, 0.28) 260deg, rgba(250, 246, 240, 0.50) 360deg)',
+        'conic-gradient(from 160deg at 50% 50%, rgba(255, 246, 232, 0.54) 0deg, rgba(128, 0, 32, 0.24) 112deg, rgba(182, 136, 92, 0.38) 224deg, rgba(255, 246, 232, 0.54) 360deg)',
       lightHorizon:
-        'radial-gradient(ellipse 90% 58% at 50% 52%, rgba(53, 84, 115, 0.20) 0%, rgba(142, 168, 195, 0.24) 46%, transparent 86%)',
+        'radial-gradient(ellipse 90% 58% at 50% 52%, rgba(128, 0, 32, 0.16) 0%, rgba(186, 142, 98, 0.30) 46%, transparent 86%)',
     },
     warning: {
       darkConic:
