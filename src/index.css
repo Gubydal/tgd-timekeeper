@@ -89,11 +89,18 @@
   --gd-logo-filter: brightness(0) invert(1);
 }
 
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: 'Rubik', 'AFSobremesa', 'Cairo', system-ui, sans-serif;
   background-color: var(--gd-bg);
   color: var(--gd-ink);
   min-height: 100vh;
+  max-width: 100%;
   overflow-x: hidden;
 }
 

@@ -834,34 +834,50 @@ function ControllerApp({
     <div className="relative min-h-screen px-3 py-4 sm:px-6 sm:py-5">
       <DebateStageBackdrop phase={glassPhase} dark={dark} />
 
-      <div className="mx-auto flex max-w-6xl flex-col gap-4">
-        {/* Compact Glass Header */}
-        <header className="gd-glass-subtle flex flex-wrap items-center gap-2.5 rounded-2xl px-4 py-2.5">
-          <div className="me-auto flex min-w-0 items-center gap-2.5">
-            <button
-              type="button"
-              onClick={onBackHome}
-              title={T.ui.home}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/50 bg-[#6D120D] p-1.5 shadow-[0_0_16px_rgba(109,18,13,0.45)] transition-transform hover:scale-105"
-            >
-              <img src="/logos/submark.png" alt="TGD ENCGT" className="h-full w-auto object-contain brightness-0 invert" />
-            </button>
-            <div className="min-w-0">
-              <EditableText
-                value={title || T.title}
-                onChange={setTitle}
-                hint={T.ui.rename}
-                className="font-display block truncate text-lg font-extrabold leading-none text-[var(--gd-ink)]"
-              />
-              <span className="mt-1 block truncate text-[10px] font-bold tracking-widest text-[var(--gd-gold)] uppercase">
-                {T.club}
-              </span>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 sm:gap-4">
+        {/* Compact Glass Header — Mobile-Optimized */}
+        <header className="gd-glass-subtle flex w-full flex-col gap-2.5 rounded-2xl p-3 sm:flex-row sm:flex-wrap sm:items-center sm:px-4 sm:py-2.5">
+          {/* Top Row on Mobile: Brand + Quick Icon Actions */}
+          <div className="flex w-full min-w-0 items-center justify-between gap-2 sm:w-auto sm:flex-1">
+            <div className="flex min-w-0 items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onBackHome}
+                title={T.ui.home}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/50 bg-[#800020] p-1.5 shadow-[0_0_16px_rgba(128,0,32,0.45)] transition-transform hover:scale-105 sm:h-10 sm:w-10"
+              >
+                <img src="/logos/submark.png" alt="TGD ENCGT" className="h-full w-auto object-contain brightness-0 invert" />
+              </button>
+              <div className="min-w-0">
+                <EditableText
+                  value={title || T.title}
+                  onChange={setTitle}
+                  hint={T.ui.rename}
+                  className="font-display block truncate text-base font-extrabold leading-none text-[var(--gd-ink)] sm:text-lg"
+                />
+                <span className="mt-1 block truncate text-[9px] font-bold tracking-widest text-[var(--gd-gold)] uppercase sm:text-[10px]">
+                  {T.club}
+                </span>
+              </div>
+            </div>
+
+            {/* Mobile-only compact quick icons */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:hidden">
+              <GlassPillButton onClick={onToggleTheme} className="!h-9 !w-9 !p-0" title={dark ? 'Light Mode' : 'Dark Mode'}>
+                {dark ? <Sun className="h-4 w-4 text-[#D4AF37]" /> : <Moon className="h-4 w-4 text-[#800020]" />}
+              </GlassPillButton>
+              <GlassPillButton onClick={() => setMuted((m) => !m)} className="!h-9 !w-9 !p-0" title={muted ? T.ui.muted : T.ui.sound}>
+                {muted ? <VolumeX className="h-4 w-4 text-rose-500" /> : <Volume2 className="h-4 w-4" />}
+              </GlassPillButton>
+              <GlassPillButton onClick={onBackHome} className="!h-9 !w-9 !p-0" title={T.ui.home}>
+                <Home className="h-4 w-4" />
+              </GlassPillButton>
             </div>
           </div>
 
-          {/* Format Pills */}
+          {/* Format Pills — Full-width 3-col on Mobile */}
           <nav
-            className="flex gap-1 rounded-full border p-1"
+            className="grid w-full grid-cols-3 gap-1 rounded-full border p-1 sm:flex sm:w-auto"
             style={{ borderColor: 'var(--gd-border)', backgroundColor: 'var(--gd-surface-chip)' }}
           >
             {(Object.keys(T.fmts) as FormatId[]).map((f) => (
@@ -869,9 +885,9 @@ function ControllerApp({
                 key={f}
                 type="button"
                 onClick={() => f !== fmt && restartRound(f, true)}
-                className={`rounded-full px-3 py-1 text-xs font-bold transition-all ${
+                className={`rounded-full px-2 py-1.5 text-center text-xs font-bold transition-all sm:px-3 sm:py-1 ${
                   fmt === f
-                    ? 'bg-gradient-to-r from-[#6D120D] to-[#9E1B14] text-white shadow-[0_0_14px_rgba(212,175,55,0.3)] ring-1 ring-[#D4AF37]/60'
+                    ? 'bg-gradient-to-r from-[#800020] to-[#9E0B30] text-white shadow-[0_0_14px_rgba(212,175,55,0.3)] ring-1 ring-[#D4AF37]/60'
                     : 'text-[var(--gd-muted)] hover:text-[var(--gd-ink)]'
                 }`}
               >
@@ -880,77 +896,79 @@ function ControllerApp({
             ))}
           </nav>
 
-          {/* Language Switcher */}
-          <div
-            className="flex gap-0.5 rounded-full border p-1"
-            style={{ borderColor: 'var(--gd-border)', backgroundColor: 'var(--gd-surface-chip)' }}
-          >
-            {(
-              [
-                ['en', 'EN'],
-                ['fr', 'FR'],
-                ['ar', 'ع'],
-              ] as const
-            ).map(([code, label]) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`rounded-full px-2.5 py-1 text-xs font-bold transition-all ${
-                  lang === code ? 'bg-[#6D120D] text-white' : 'text-[var(--gd-muted)] hover:text-[var(--gd-ink)]'
-                }`}
+          {/* Bottom Row on Mobile / Inline on Desktop: Lang + Queue + Rules + Desktop Icons */}
+          <div className="flex w-full items-center justify-between gap-1.5 sm:w-auto">
+            {/* Language Switcher */}
+            <div
+              className="flex shrink-0 gap-0.5 rounded-full border p-1"
+              style={{ borderColor: 'var(--gd-border)', backgroundColor: 'var(--gd-surface-chip)' }}
+            >
+              {(
+                [
+                  ['en', 'EN'],
+                  ['fr', 'FR'],
+                  ['ar', 'ع'],
+                ] as const
+              ).map(([code, label]) => (
+                <button
+                  key={code}
+                  type="button"
+                  onClick={() => setLang(code)}
+                  className={`rounded-full px-2 py-1 text-[11px] font-bold transition-all sm:px-2.5 sm:text-xs ${
+                    lang === code ? 'bg-[#800020] text-white' : 'text-[var(--gd-muted)] hover:text-[var(--gd-ink)]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <GlassPillButton onClick={() => setShowQueue((s) => !s)} active={showQueue} className="!px-3 !py-2 !text-xs sm:!px-3.5">
+                <ListOrdered className="h-4 w-4 text-[var(--gd-gold)]" />
+                <span>
+                  {T.ui.queueBtn} ({Math.min(idx + 1, queue.length)}/{queue.length})
+                </span>
+              </GlassPillButton>
+
+              <GlassPillButton
+                onClick={() => setShowSettings((s) => !s)}
+                active={showSettings}
+                className="!px-2.5 !py-2 !text-xs sm:!px-3"
+                title={T.ui.settings}
               >
-                {label}
-              </button>
-            ))}
-          </div>
+                <Settings2 className="h-4 w-4" />
+                <span className="hidden md:inline">{T.ui.settings}</span>
+              </GlassPillButton>
 
-          {/* Utility Buttons */}
-          <div className="flex items-center gap-1.5">
-            <GlassPillButton onClick={() => setShowQueue((s) => !s)} active={showQueue} className="!px-3.5 !py-2 !text-xs">
-              <ListOrdered className="h-4 w-4 text-[var(--gd-gold)]" />
-              <span>
-                {T.ui.queueBtn} ({Math.min(idx + 1, queue.length)}/{queue.length})
-              </span>
-            </GlassPillButton>
+              <GlassPillButton
+                onClick={onToggleTheme}
+                className="!hidden sm:!inline-flex !px-3 !py-2 !text-xs"
+                title={dark ? 'Light Mode' : 'Dark Mode'}
+              >
+                {dark ? <Sun className="h-4 w-4 text-[#D4AF37]" /> : <Moon className="h-4 w-4 text-[#800020]" />}
+              </GlassPillButton>
 
-            <GlassPillButton
-              onClick={() => setShowSettings((s) => !s)}
-              active={showSettings}
-              className="!px-3 !py-2 !text-xs"
-              title={T.ui.settings}
-            >
-              <Settings2 className="h-4 w-4" />
-              <span className="hidden md:inline">{T.ui.settings}</span>
-            </GlassPillButton>
+              <GlassPillButton
+                onClick={() => window.open(`${window.location.pathname}?view=projector`, 'tgd-projector', 'width=1280,height=720')}
+                className="!hidden sm:!inline-flex !px-3 !py-2 !text-xs"
+                title={T.ui.projector}
+              >
+                <Monitor className="h-4 w-4 text-[var(--gd-gold)]" />
+              </GlassPillButton>
 
-            <GlassPillButton
-              onClick={onToggleTheme}
-              className="!px-3 !py-2 !text-xs"
-              title={dark ? 'Light Mode' : 'Dark Mode'}
-            >
-              {dark ? <Sun className="h-4 w-4 text-[#D4AF37]" /> : <Moon className="h-4 w-4 text-[#6D120D]" />}
-            </GlassPillButton>
+              <GlassPillButton onClick={() => setMuted((m) => !m)} className="!hidden sm:!inline-flex !px-3 !py-2 !text-xs" title={muted ? T.ui.muted : T.ui.sound}>
+                {muted ? <VolumeX className="h-4 w-4 text-rose-500" /> : <Volume2 className="h-4 w-4" />}
+              </GlassPillButton>
 
-            <GlassPillButton
-              onClick={() => window.open(`${window.location.pathname}?view=projector`, 'tgd-projector', 'width=1280,height=720')}
-              className="!px-3 !py-2 !text-xs"
-              title={T.ui.projector}
-            >
-              <Monitor className="h-4 w-4 text-[var(--gd-gold)]" />
-            </GlassPillButton>
+              <GlassPillButton onClick={toggleFullscreen} className="!hidden sm:!inline-flex !px-3 !py-2 !text-xs" title={T.ui.fullscreen}>
+                {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
+              </GlassPillButton>
 
-            <GlassPillButton onClick={() => setMuted((m) => !m)} className="!px-3 !py-2 !text-xs" title={muted ? T.ui.muted : T.ui.sound}>
-              {muted ? <VolumeX className="h-4 w-4 text-rose-500" /> : <Volume2 className="h-4 w-4" />}
-            </GlassPillButton>
-
-            <GlassPillButton onClick={toggleFullscreen} className="!px-3 !py-2 !text-xs" title={T.ui.fullscreen}>
-              {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
-            </GlassPillButton>
-
-            <GlassPillButton onClick={onBackHome} className="!px-3 !py-2 !text-xs" title={T.ui.home}>
-              <Home className="h-4 w-4" />
-            </GlassPillButton>
+              <GlassPillButton onClick={onBackHome} className="!hidden sm:!inline-flex !px-3 !py-2 !text-xs" title={T.ui.home}>
+                <Home className="h-4 w-4" />
+              </GlassPillButton>
+            </div>
           </div>
         </header>
 
@@ -1032,12 +1050,12 @@ function ControllerApp({
 
         {/* Centered Full-Focus Stage Glass Card */}
         <main className="mx-auto w-full max-w-4xl">
-          <DebateGlassCard phase={glassPhase} flash={flash} dark={dark} className="flex flex-col items-center p-6 text-center sm:p-12">
+          <DebateGlassCard phase={glassPhase} flash={flash} dark={dark} className="flex w-full flex-col items-center p-5 text-center sm:p-10 md:p-12">
             {isDone ? (
               <div className="flex w-full max-w-2xl flex-col items-center gap-4 py-6">
-                <img src="/logos/wordmark.png" alt={T.club} className="gd-logo-adaptive w-56 opacity-90" />
+                <img src="/logos/wordmark.png" alt={T.club} className="gd-logo-adaptive w-48 opacity-90 sm:w-56" />
                 <div className="h-0.5 w-16 bg-gradient-to-r from-transparent via-[var(--gd-gold)] to-transparent" />
-                <h2 className="font-display text-4xl font-black text-[var(--gd-ink)]">{T.ui.done}</h2>
+                <h2 className="font-display text-3xl font-black text-[var(--gd-ink)] sm:text-4xl">{T.ui.done}</h2>
                 <p className="text-sm font-semibold text-[var(--gd-muted)]">{T.fmtsFull[fmt]}</p>
                 <dl className="my-3 grid w-full grid-cols-2 gap-3 sm:grid-cols-5">
                   {[
@@ -1070,7 +1088,7 @@ function ControllerApp({
               </div>
             ) : (
               <>
-                <div className="flex items-center gap-2 text-xs font-bold tracking-widest text-[var(--gd-muted)] uppercase">
+                <div className="flex items-center gap-2 text-[11px] font-bold tracking-widest text-[var(--gd-muted)] uppercase sm:text-xs">
                   <TeamDot team={current.team} />
                   <span>{T.teams[current.team]}</span>
                   <span>·</span>
@@ -1084,15 +1102,15 @@ function ControllerApp({
                     value={speakerName(current, idx)}
                     onChange={(v) => setNames((n) => ({ ...n, [`${fmt}_${idx}`]: v }))}
                     hint={T.ui.rename}
-                    className="font-display !text-center text-4xl font-black text-[var(--gd-ink)] sm:text-6xl"
+                    className="font-display !text-center text-3xl font-black text-[var(--gd-ink)] sm:text-5xl md:text-6xl"
                   />
                 </h2>
 
                 {/* State & Cooldown Status Pill */}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-2 sm:mt-4">
                   <span
                     role="status"
-                    className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-bold tracking-widest uppercase transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[11px] font-bold tracking-widest uppercase transition-colors sm:text-xs"
                     style={{
                       borderColor: poiPhase === 'cool' ? 'var(--gd-slate-border)' : `${accentColor}70`,
                       backgroundColor: poiPhase === 'cool' ? 'var(--gd-slate-soft)' : `${accentColor}1E`,
@@ -1110,9 +1128,9 @@ function ControllerApp({
                 {/* Giant Clock */}
                 <div
                   dir="ltr"
-                  className="clock-digits my-5 font-extrabold transition-colors duration-300"
+                  className="clock-digits my-4 font-extrabold transition-colors duration-300 sm:my-5"
                   style={{
-                    fontSize: 'clamp(5.6rem, 18vw, 12.5rem)',
+                    fontSize: 'clamp(4.4rem, 22vw, 12.2rem)',
                     color:
                       timerState === 'over' || isPoo
                         ? '#DC2626'
@@ -1128,7 +1146,7 @@ function ControllerApp({
 
                 {/* Progress Bar + Markers */}
                 <div className="w-full max-w-2xl" dir="ltr">
-                  <div className="relative h-3 overflow-hidden rounded-full" style={{ backgroundColor: 'var(--gd-track)' }}>
+                  <div className="relative h-2.5 overflow-hidden rounded-full sm:h-3" style={{ backgroundColor: 'var(--gd-track)' }}>
                     <div
                       className="h-full rounded-full transition-all duration-100"
                       style={{ width: `${progressPct}%`, backgroundColor: accentColor }}
@@ -1165,17 +1183,17 @@ function ControllerApp({
 
                 {/* Interactif Shared Team Pools */}
                 {current.int && (
-                  <div className="mt-5 grid w-full max-w-2xl grid-cols-2 gap-3">
+                  <div className="mt-4 grid w-full max-w-2xl grid-cols-2 gap-2.5 sm:mt-5 sm:gap-3">
                     {(['gov', 'opp'] as const).map((tm) => {
                       const rem = poolLeft(tm);
                       const isActiveTeam = current.team === tm;
                       return (
                         <div
                           key={tm}
-                          className={`rounded-2xl border p-3.5 transition-all ${isActiveTeam ? '' : 'opacity-65'}`}
+                          className={`rounded-2xl border p-3 transition-all sm:p-3.5 ${isActiveTeam ? '' : 'opacity-65'}`}
                           style={{
                             borderColor: isActiveTeam ? 'var(--gd-border-strong)' : 'var(--gd-border)',
-                            backgroundColor: isActiveTeam ? 'rgba(109, 18, 13, 0.14)' : 'var(--gd-surface-chip)',
+                            backgroundColor: isActiveTeam ? 'rgba(128, 0, 32, 0.14)' : 'var(--gd-surface-chip)',
                           }}
                         >
                           <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-[var(--gd-muted)]">
@@ -1184,7 +1202,7 @@ function ControllerApp({
                           </div>
                           <div
                             dir="ltr"
-                            className={`clock-digits mt-1 text-3xl font-bold ${
+                            className={`clock-digits mt-1 text-2xl font-bold sm:text-3xl ${
                               rem < 0 ? 'text-rose-500' : rem <= cfg.pe ? 'text-amber-500' : 'text-[var(--gd-ink)]'
                             }`}
                           >
@@ -1197,62 +1215,62 @@ function ControllerApp({
                   </div>
                 )}
 
-                {/* Primary Controls */}
-                <div className="mt-7 flex flex-wrap justify-center gap-2.5">
-                  <GlassPillButton active onClick={toggleRun} className="!px-8 !py-3.5 !text-base">
+                {/* Primary Controls — Thumb-friendly 2-col Grid on Mobile, Flex Row on Desktop */}
+                <div className="mt-6 grid w-full grid-cols-2 gap-2.5 sm:mt-7 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
+                  <GlassPillButton active onClick={toggleRun} className="col-span-2 w-full !px-6 !py-3.5 !text-base sm:w-auto sm:!px-8">
                     {running ? <Pause className="h-5 w-5" /> : <Play className="rtl-flip h-5 w-5" />}
                     {running ? T.ui.pause : elapsedMs > 0 ? T.ui.resume : T.ui.start}
                   </GlassPillButton>
 
-                  <GlassPillButton onClick={acceptPoi} disabled={!canPoi} className="!px-5 !py-3.5 !text-sm">
-                    <Hand className="h-4 w-4" style={{ color: 'var(--gd-slate)' }} />
-                    {T.ui.acc}
+                  <GlassPillButton onClick={acceptPoi} disabled={!canPoi} className="w-full !px-3 !py-3 !text-xs sm:w-auto sm:!px-5 sm:!py-3.5 sm:!text-sm">
+                    <Hand className="h-4 w-4 shrink-0" style={{ color: 'var(--gd-slate)' }} />
+                    <span className="truncate">{T.ui.acc}</span>
                   </GlassPillButton>
 
-                  <GlassPillButton disabled={!canPoi} onClick={refusePoi} className="!px-5 !py-3.5 !text-sm">
-                    <Hand className="h-4 w-4 text-[var(--gd-muted)]" />
-                    {T.ui.den}
+                  <GlassPillButton disabled={!canPoi} onClick={refusePoi} className="w-full !px-3 !py-3 !text-xs sm:w-auto sm:!px-5 sm:!py-3.5 sm:!text-sm">
+                    <Hand className="h-4 w-4 shrink-0 text-[var(--gd-muted)]" />
+                    <span className="truncate">{T.ui.den}</span>
                   </GlassPillButton>
 
                   <GlassPillButton
                     danger={isPoo}
                     onClick={() => setIsPoo((v) => !v)}
-                    className={`!px-5 !py-3.5 !text-sm ${isPoo ? 'animate-pulse' : ''}`}
+                    className={`col-span-2 w-full !px-4 !py-3 !text-xs sm:w-auto sm:!px-5 sm:!py-3.5 sm:!text-sm ${isPoo ? 'animate-pulse' : ''}`}
                   >
-                    <ShieldAlert className="h-4 w-4" />
-                    {T.ui.poo}
+                    <ShieldAlert className="h-4 w-4 shrink-0" />
+                    <span>{T.ui.poo}</span>
                   </GlassPillButton>
                 </div>
 
-                {/* Secondary Action Row */}
-                <div className="mt-3 flex flex-wrap justify-center gap-2">
-                  <GlassPillButton onClick={prevSpeaker} disabled={idx === 0} className="!px-3.5 !py-2 !text-xs">
-                    <ChevronLeft className="rtl-flip h-4 w-4" />
-                    {T.ui.prev}
+                {/* Secondary Action Row — 4-col compact bar on Mobile */}
+                <div className="mt-2.5 grid w-full grid-cols-4 gap-1.5 sm:mt-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-2">
+                  <GlassPillButton onClick={prevSpeaker} disabled={idx === 0} className="w-full !px-2 !py-2.5 !text-[11px] sm:w-auto sm:!px-3.5 sm:!py-2 sm:!text-xs">
+                    <ChevronLeft className="rtl-flip h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+                    <span className="truncate">{T.ui.prev}</span>
                   </GlassPillButton>
 
-                  <GlassPillButton onClick={resetCurrent} danger={confirmReset} className="!px-3.5 !py-2 !text-xs">
-                    <RotateCcw className="h-3.5 w-3.5" />
-                    {confirmReset ? T.ui.confirmReset : T.ui.reset}
+                  <GlassPillButton onClick={resetCurrent} danger={confirmReset} className="w-full !px-2 !py-2.5 !text-[11px] sm:w-auto sm:!px-3.5 sm:!py-2 sm:!text-xs">
+                    <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{confirmReset ? T.ui.confirmReset : T.ui.reset}</span>
                   </GlassPillButton>
 
-                  <GlassPillButton onClick={() => triggerBell(1)} className="!px-3.5 !py-2 !text-xs">
+                  <GlassPillButton onClick={() => triggerBell(1)} className="w-full !px-2 !py-2.5 !text-[11px] sm:w-auto sm:!px-3.5 sm:!py-2 sm:!text-xs">
                     {bellVoice === 'gavel' ? (
-                      <Gavel className="h-3.5 w-3.5 text-[var(--gd-gold)]" />
+                      <Gavel className="h-3.5 w-3.5 shrink-0 text-[var(--gd-gold)]" />
                     ) : (
-                      <Bell className="h-3.5 w-3.5 text-[var(--gd-gold)]" />
+                      <Bell className="h-3.5 w-3.5 shrink-0 text-[var(--gd-gold)]" />
                     )}
-                    {T.ui.knock}
+                    <span className="truncate">{T.ui.knock}</span>
                   </GlassPillButton>
 
-                  <GlassPillButton onClick={nextSpeaker} className="!px-4 !py-2 !text-xs">
-                    {idx === queue.length - 1 ? T.ui.finish : T.ui.next}
-                    <SkipForward className="rtl-flip h-3.5 w-3.5" />
+                  <GlassPillButton onClick={nextSpeaker} className="w-full !px-2 !py-2.5 !text-[11px] sm:w-auto sm:!px-4 sm:!py-2 sm:!text-xs">
+                    <span className="truncate">{idx === queue.length - 1 ? T.ui.finish : T.ui.next}</span>
+                    <SkipForward className="rtl-flip h-3.5 w-3.5 shrink-0" />
                   </GlassPillButton>
                 </div>
 
                 {/* Rule & Shortcut Footer */}
-                <p className="mt-5 text-xs font-semibold text-[var(--gd-muted)]">
+                <p className="mt-4 text-[11px] font-semibold text-[var(--gd-muted)] sm:mt-5 sm:text-xs">
                   {isReply
                     ? T.ruleR(fmtTime(Math.max(0, limitSec - REPLY_WARN_SECONDS)), fmtTime(limitSec + GRACE_SECONDS))
                     : limitSec <= cfg.ps + cfg.pe
@@ -1260,16 +1278,19 @@ function ControllerApp({
                       : T.ruleP(fmtTime(cfg.ps), fmtTime(limitSec - cfg.pe), fmtTime(limitSec + GRACE_SECONDS))}
                 </p>
                 <p className="mt-1.5 text-[11px] text-[var(--gd-muted)] opacity-80">
-                  {T.notes[fmt]} ·{' '}
-                  {['Space', 'P', 'D', 'O', 'Q', 'B', 'N'].map((key) => (
-                    <kbd
-                      key={key}
-                      className="mx-0.5 rounded px-1.5 py-0.5 font-mono"
-                      style={{ backgroundColor: 'var(--gd-surface-chip)' }}
-                    >
-                      {key}
-                    </kbd>
-                  ))}
+                  {T.notes[fmt]}
+                  <span className="hidden sm:inline">
+                    {' '}·{' '}
+                    {['Space', 'P', 'D', 'O', 'Q', 'B', 'N'].map((key) => (
+                      <kbd
+                        key={key}
+                        className="mx-0.5 rounded px-1.5 py-0.5 font-mono"
+                        style={{ backgroundColor: 'var(--gd-surface-chip)' }}
+                      >
+                        {key}
+                      </kbd>
+                    ))}
+                  </span>
                 </p>
               </>
             )}
